@@ -1,0 +1,4 @@
+name: PracticeGames
+version: ${version}
+main: net.practicenetwork.games.PracticeGames
+depend: [PracticeCore, PracticeArena]

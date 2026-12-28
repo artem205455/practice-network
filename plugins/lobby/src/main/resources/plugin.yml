@@ -1,0 +1,4 @@
+name: PracticeLobby
+version: ${version}
+main: net.practicenetwork.lobby.PracticeLobby
+depend: [PracticeCore]

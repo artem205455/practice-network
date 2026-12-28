@@ -1,0 +1,4 @@
+name: PracticeStaff
+version: ${version}
+main: net.practicenetwork.staff.PracticeStaff
+depend: [PracticeCore]

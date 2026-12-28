@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "note": "Versioned candidates; checksum verification is not runtime compatibility. No artifact is approved for deployment without the gate. dev-build URLs are mutable and fail closed on hash changes.",
+  "artifacts": [
+    {
+      "id": "panda",
+      "version": "1.8.8-build-228",
+      "url": "https://downloads.hpfxd.com/v2/projects/pandaspigot/versions/1.8.8/builds/228/downloads/paperclip",
+      "sha256": "8cd89465614fa69cb6ce267a85a8f870af2b14224c51732b884f901dd1922794",
+      "sha512": "c3cb7ecf90dc711ba5d3d20c8e0b95bf1177b3d1515646dcb6f11facff73f35a71ba63eef1839859f480894f8b89e3b1719e6e2c7feb8150d118593cb1573d4a",
+      "kind": "server",
+      "platform": "backend",
+      "filename": "pandaspigot-228.jar",
+      "download_status": "verified",
+      "descriptors": []
+    },
+    {
+      "id": "velocity",
+      "version": "4.4.1-build-1",
+      "url": "https://fill-data.papermc.io/v1/objects/b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78/velocity-4.4.1-1.jar",
+      "sha256": "b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78",
+      "sha512": "39935a53d574e0e2dadd2bc3d47bc96aa1b8302c1b88deed220d54992056e0ba84508612368479abdf92cb21bafb6d5398d64928cdc3f9c820c83bb7cc3c7a87",
+      "kind": "server",
+      "platform": "proxy",
+      "filename": "velocity-4.4.1-1.jar",
+      "download_status": "verified",
+      "descriptors": []
+    },
+    {
+      "id": "panda-api",
+      "version": "1.8.8-R0.1-20251003.170525-12",
+      "url": "https://repo.hpfxd.com/releases/com/hpfxd/pandaspigot/pandaspigot-api/1.8.8-R0.1-SNAPSHOT/pandaspigot-api-1.8.8-R0.1-20251003.170525-12.jar",
+      "sha256": "37d032ad2a1492cdc2801d71924b43353627839f72e9eb8953f8640beb634b6e",
+      "sha512": "807e277883b96fd844555daff1555361b804014be7dc2b1eb6ecd1ae5f589801c2950a61b8a889daa3febdd9ed29e2af0e3fcb039e8841dda119b862698bb3ae",
+      "kind": "api",
+      "platform": "backend",
+      "filename": "pandaspigot-api-1.8.8-R0.1-20251003.170525-12.jar",
+      "download_status": "verified",
+      "descriptors": []
+    },
+    {
+      "id": "velocity-api",
+      "version": "4.4.1",
+      "url": "https://repo.papermc.io/repository/maven-public/com/velocitypowered/velocity-api/4.4.1/velocity-api-4.4.1.jar",
+      "sha256": "2ee1cd2e2d91939d23cb77ad3ded826aad107fb1c4ca837e76d180a3e3f3cb6b",
+      "sha512": "1852ce1b0a35a914766d5808647199fbaaa010843967e34f1090f75406e2d94257bc5f02ff5dcc6475ccfe6eef782f0e84b5b02d42e00001a57135c9b4a9dff2",
+      "kind": "api",
+      "platform": "proxy",
+      "filename": "velocity-api-4.4.1.jar",
+      "download_status": "verified",
+      "descriptors": []
+    },
+    {
+      "id": "viaversion",
+      "version": "5.13.2",
+      "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/kKCCUxhD/ViaVersion-5.13.2.jar",
+      "sha256": "76868b1f77c0dfafe844120ff8048e26f899b21e3e8e1653111e4ffdff7cf67e",
+      "sha512": "0d296ca31012ebe50d35c34a218be10291d1f670c7ae2b63a5adcb817fdb2607b0a6e3a880c6c7da3ce59e6ebfae5e8fc0649a0e5a8953046ecba3a4e1da0db2",
+      "kind": "candidate",
+      "platform": "backend",
+      "filename": "ViaVersion-5.13.2.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml",
+        "velocity-plugin.json",
+        "fabric.mod.json"
+      ]
+    },
+    {
+      "id": "packetevents",
+      "version": "2.15.0+spigot",
+      "url": "https://cdn.modrinth.com/data/HYKaKraK/versions/p66aDgeL/packetevents-spigot-2.15.0.jar",
+      "sha256": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
+      "sha512": "da195d4ec1c83a13a3d9c93c16e54f0c0800f80f9cd6a17512dcefe4191cea3b1682cc56713a32c8a9d8b570e865d6b43820f5148c7bc2a0d219d628fa8f3046",
+      "kind": "candidate",
+      "platform": "backend",
+      "filename": "packetevents-spigot-2.15.0.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml"
+      ]
+    },
+    {
+      "id": "luckperms-bukkit",
+      "version": "v5.5.71-bukkit",
+      "url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/b0mk8uS6/LuckPerms-Bukkit-5.5.71.jar",
+      "sha256": "49cecb66fa1fd22a133039a490e9c1e5095a238e7cd66eb9d2a16fe6c897550d",
+      "sha512": "188a91f0a543d23bfda32385fca6db63d61e49c8a422bd452a260bd9cbc6a7d7fe45071199e9fca8f3ce43c2b41ee84fd315bd15464577028ff3951a7d4fab27",
+      "kind": "candidate",
+      "platform": "backend",
+      "filename": "LuckPerms-Bukkit-5.5.71.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml"
+      ]
+    },
+    {
+      "id": "luckperms-velocity",
+      "version": "v5.5.71-velocity",
+      "url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/tamnmXad/LuckPerms-Velocity-5.5.71.jar",
+      "sha256": "a3ac92ef4e29fd87a4d706dc92445fd946f1caf1d33526ca18422a62554fa18a",
+      "sha512": "a619da8804727bed7b2b2ee5383974329a3c09181a67745484fdffd0f4b6c5b13c44aa88e0d2b30d13f3068d9b0f3e26863abba9855f80a7eb5f9455ca6c40d4",
+      "kind": "candidate",
+      "platform": "proxy",
+      "filename": "LuckPerms-Velocity-5.5.71.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "velocity-plugin.json"
+      ]
+    },
+    {
+      "id": "skinsrestorer",
+      "version": "15.12.7",
+      "url": "https://cdn.modrinth.com/data/TsLS8Py5/versions/kDI5xf0m/SkinsRestorer.jar",
+      "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3",
+      "sha512": "d1c94139236f5a436502fd0fe4f28418b6971d92d5dec957776ecaeb49ad279bdc39820c54b89e1a79ba40aaee1a0716e3ff4f56127f4fbf205002f66f159628",
+      "kind": "candidate",
+      "platform": "proxy",
+      "filename": "SkinsRestorer.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml",
+        "velocity-plugin.json"
+      ]
+    },
+    {
+      "id": "worldedit",
+      "version": "6.1.9",
+      "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/JezAXbj7/worldedit-bukkit-6.1.9.jar",
+      "sha256": "5a7b88f6f75b4a0b6efd47ae03e9c26a2036ecd122b03a45ca635dde386d6186",
+      "sha512": "48160a2262b5943c1ab248768d9204b1b40d7067c5cf2786ade8e7acfbef39521077baf7bb0b44611a9e78a6873407884163371f43eb3bf6d7b60565ca92b44c",
+      "kind": "builder",
+      "platform": "backend",
+      "filename": "worldedit-bukkit-6.1.9.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml"
+      ]
+    },
+    {
+      "id": "grim",
+      "version": "2.3.74",
+      "url": "https://cdn.modrinth.com/data/LJNGWSvH/versions/baDrVvfo/grimac-bukkit-2.3.74.jar",
+      "sha256": "3ac71c0b6ef8ab586c1dd3ab4c0b3254394ef39d048e4985efb2898b9fef628c",
+      "sha512": "3ac8793dccccc05b6ed671cdaea0fdc3309240ceb9fd6d6dee1c35a6aa8ea58be95e0e929278e56a604a6ce3dd1db4ac882510d473b09a91e9635fdb934b424a",
+      "kind": "candidate",
+      "platform": "backend",
+      "filename": "grimac-bukkit-2.3.74.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml"
+      ]
+    },
+    {
+      "id": "limboapi",
+      "version": "Dev-build 168688d",
+      "url": "https://github.com/Elytrium/LimboAPI/releases/download/dev-build/limboapi-1.2.0.jar",
+      "sha256": "92c5da4415a2f4ad9431fb60a071cda23a5c9665533ad4fe7706064b24cb3955",
+      "sha512": "86f103a647b6f4875e5f8385e6e8b52df9c2d512623565396eaf7fd5af832da34cf217da90a1571470b88aee81c28bca66b670ae87ad868e6bf8297bc5ef3987",
+      "kind": "candidate",
+      "platform": "proxy",
+      "filename": "limboapi-1.2.0.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "velocity-plugin.json"
+      ]
+    },
+    {
+      "id": "limboauth",
+      "version": "Release 1.1.14",
+      "url": "https://github.com/Elytrium/LimboAuth/releases/download/1.1.14/limboauth-1.1.14.jar",
+      "sha256": "2502680c0c4cdfc51881e12c19cab2d2b666ab554f6056fa35458bb0f273480e",
+      "sha512": "c7063f6b3502c798c8f42c3c72a6935cb9b9440f781de0bc7510c64246ee5e79e7825164c33a958ff3358ace085e60790fc8ebe6d361f8bed07c3adf2c6e0344",
+      "kind": "candidate",
+      "platform": "proxy",
+      "filename": "limboauth-1.1.14.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "velocity-plugin.json"
+      ]
+    },
+    {
+      "id": "limbofilter",
+      "version": "Dev-build 486fd84",
+      "url": "https://github.com/Elytrium/LimboFilter/releases/download/dev-build/limbofilter-1.1.19.jar",
+      "sha256": "4df74cecde3a20c3ddd9238c4ca7e8a116d09e51d618ef29f5877cd5564011eb",
+      "sha512": "0550f66015413ca6629896619528a5736dc4c6abad5ccdf82128bf272e7c7188cf894c84129b2435e26ebca80584f928d96ed815a68bc594bcdd6d0fd51e4ea3",
+      "kind": "candidate",
+      "platform": "proxy",
+      "filename": "limbofilter-1.1.19.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "velocity-plugin.json"
+      ]
+    },
+    {
+      "id": "spark",
+      "version": "spark-1.10.203-bukkit.jar",
+      "url": "https://ci.lucko.me/job/spark/555/artifact/spark-bukkit/build/libs/spark-1.10.203-bukkit.jar",
+      "sha256": "f4948df44d89d238ec9b3d862ef88441efa7662ba3d7099b4f85b23bc5f1e4b7",
+      "sha512": "1cc343068bea5d4b4b664cd83dff35fea92c9f099d88088438f288bd9f6c31dd5cc7b19576c4eeffcc914e72c20b3cd351a491800899f6866ef299150899e817",
+      "kind": "diagnostic",
+      "platform": "backend",
+      "filename": "spark-1.10.203-bukkit.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml"
+      ]
+    },
+    {
+      "id": "mysql-driver",
+      "version": "9.5.0",
+      "url": "https://repo.maven.apache.org/maven2/com/mysql/mysql-connector-j/9.5.0/mysql-connector-j-9.5.0.jar",
+      "sha256": "f2ca3dfaf00d4aa311470db7ea3051962944ba0cb60005a2f75467549c39f425",
+      "sha512": "f65d76cdd61fe08a992174228b5a84da92122259de8cf8d8da420b32f6052a3930e5d36aa235d0b2941221180508eac25aee17f7ea3e8f661994bd0d67d24f0c",
+      "kind": "library",
+      "platform": "backend",
+      "filename": "mysql-connector-j-9.5.0.jar",
+      "download_status": "verified",
+      "descriptors": []
+    },
+    {
+      "id": "bungeeguard",
+      "version": "1.4.0",
+      "url": "https://github.com/lucko/BungeeGuard/releases/download/v1.4.0/BungeeGuard.jar",
+      "sha256": "f2f3a3df266b0d3cc241f67bf87d6cdb6f12ecd0d556bd8e07a5e58dcf7e1d47",
+      "sha512": "0c4b5ffc0346197d6ea21b62b042de2c95c9a3eecc4d048462ec3dcbeae3d28fa77816cda7c0ae89d7ec760edcfe539e5d76255854748b0d7d02f3dbb80601b1",
+      "kind": "security",
+      "platform": "backend",
+      "filename": "BungeeGuard-1.4.0.jar",
+      "download_status": "verified",
+      "descriptors": [
+        "plugin.yml"
+      ]
+    }
+  ]
+}

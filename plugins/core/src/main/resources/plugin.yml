@@ -1,0 +1,3 @@
+name: PracticeCore
+version: ${version}
+main: net.practicenetwork.core.PracticeCore

@@ -1,0 +1,4 @@
+name: PracticeProgression
+version: ${version}
+main: net.practicenetwork.progression.PracticeProgression
+depend: [PracticeCore]

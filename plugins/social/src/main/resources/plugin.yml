@@ -1,0 +1,4 @@
+name: PracticeSocial
+version: ${version}
+main: net.practicenetwork.social.PracticeSocial
+depend: [PracticeCore]

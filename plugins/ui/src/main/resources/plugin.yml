@@ -1,0 +1,4 @@
+name: PracticeUI
+version: ${version}
+main: net.practicenetwork.ui.PracticeUI
+depend: [PracticeCore]

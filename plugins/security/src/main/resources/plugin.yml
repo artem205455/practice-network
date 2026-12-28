@@ -1,0 +1,4 @@
+name: PracticeSecurity
+version: ${version}
+main: net.practicenetwork.security.PracticeSecurity
+depend: [PracticeCore]
