@@ -1,0 +1,92 @@
+name: Live Minecraft 1.21.11 client check
+on:
+  push:
+    branches: [test/minecraft-1.21.11-live]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      MC_HOST: fr2.plugged.host
+      MC_PORT: '30158'
+      MC_VERSION: 1.21.11
+      MC_USER: PracticeCheck
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - name: Check public game endpoint
+        run: |
+          python3 - <<'PY'
+          import os,socket
+          with socket.create_connection((os.environ['MC_HOST'],int(os.environ['MC_PORT'])),timeout=15):
+              print('TCP endpoint reachable')
+          PY
+      - name: Set up Java 21
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install graphical prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth x11-utils xdotool imagemagick libgl1-mesa-dri libglx-mesa0 libopenal1 libxi6 libxrandr2 libxcursor1 tesseract-ocr tesseract-ocr-rus
+          python3 -m venv "$RUNNER_TEMP/mc-venv"
+          "$RUNNER_TEMP/mc-venv/bin/pip" install 'minecraft-launcher-lib==8.0'
+      - name: Download official game client and run real Quick Play connection
+        run: |
+          mkdir -p "$RUNNER_TEMP/mc-evidence"
+          cd "$RUNNER_TEMP/mc-evidence"
+          mkdir -p evidence
+          export MC_HOME="$RUNNER_TEMP/mc-live"
+          "$RUNNER_TEMP/mc-venv/bin/python" - <<'PY'
+          import os,pathlib
+          import minecraft_launcher_lib as m
+          root=pathlib.Path(os.environ['MC_HOME'])
+          root.mkdir(parents=True,exist_ok=True)
+          m.install.install_minecraft_version(os.environ['MC_VERSION'],str(root))
+          (root/'options.txt').write_text('renderDistance:4\nsimulationDistance:4\ngraphicsMode:0\nmaxFps:30\nfullscreen:false\n')
+          print('Official client installation completed')
+          PY
+          cat > "$RUNNER_TEMP/run-mc.py" <<'PY'
+          import os,hashlib,uuid,subprocess
+          import minecraft_launcher_lib as m
+          nick=os.environ['MC_USER']
+          options={'username':nick,'uuid':uuid.UUID(bytes=hashlib.md5(('OfflinePlayer:'+nick).encode()).digest(),version=3).hex,'token':'0','jvmArguments':['-Xmx3G','-Xms512M'],'executablePath':os.environ['JAVA_HOME']+'/bin/java','customResolution':True,'resolutionWidth':'960','resolutionHeight':'540','quickPlayMultiplayer':os.environ['MC_HOST']+':'+os.environ['MC_PORT'],'launcherName':'PracticeNetwork-CI','launcherVersion':'1'}
+          subprocess.run(m.command.get_minecraft_command(os.environ['MC_VERSION'],os.environ['MC_HOME'],options),check=True)
+          PY
+          Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset >evidence/xvfb.log 2>&1 &
+          export DISPLAY=:99
+          for i in {1..20}; do xdpyinfo >/dev/null 2>&1 && break; sleep 1; done
+          "$RUNNER_TEMP/mc-venv/bin/python" "$RUNNER_TEMP/run-mc.py" >evidence/client-console.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..24}; do
+            sleep 5
+            import -window root -resize 960x540 "evidence/frame-$(printf '%02d' "$i").png" || true
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+          done
+          if [ -f "$MC_HOME/logs/latest.log" ]; then
+            cp "$MC_HOME/logs/latest.log" evidence/latest.log
+          fi
+          if ! grep -qi 'connecting to' evidence/client-console.log evidence/latest.log 2>/dev/null; then
+            echo 'RESULT: client connection attempt not observed'
+            exit 1
+          fi
+          echo 'RESULT: real client attempted multiplayer connection'
+          # Classify the displayed UI locally. Never publish screenshots or raw logs.
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          detected=set()
+          for f in pathlib.Path('evidence').glob('frame-*.png'):
+              p=subprocess.run(['tesseract',str(f),'stdout','-l','eng+rus'],capture_output=True,text=True)
+              s=p.stdout.lower()
+              if re.search(r'captcha|капч|solve the',s): detected.add('captcha screen')
+              if re.search(r'/register|регистрац|register your',s): detected.add('registration screen')
+              if re.search(r'/login|введите пароль|please log',s): detected.add('login screen')
+              if re.search(r'disconnected|failed to connect|connection lost|не удалось подключиться',s): detected.add('disconnect screen')
+          for state in sorted(detected): print('RESULT: '+state+' detected')
+          if not detected: print('RESULT: in-game stage not confirmed by local screen check')
+          PY
+          rm -rf evidence
