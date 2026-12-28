@@ -6,7 +6,7 @@ Original Minecraft 1.8 practice network • infrastructure alpha, **not producti
 
 ## Фундамент
 
-- PandaSpigot 1.8.8 build 228, Java 21 (локально проверен; CI также проверяет Java 17), контейнер 16 GiB (heap 4–14 GiB).
+- PandaSpigot 1.8.8 build 228, Java 21 (локально проверен), контейнер 16 GiB (heap 4–14 GiB).
 - Velocity 4.4.1 build 1, Java 25, контейнер 4 GiB (heap 1–3 GiB).
 - Внешняя MySQL; без Redis и дополнительного игрового контейнера.
 - Основная механика и клиент: 1.8.9; ViaVersion для подключения новых версий.

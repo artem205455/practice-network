@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--candidates",action="store_true")
     parser.add_argument("--java",required=True)
     parser.add_argument("--accept-eula",action="store_true")
+    parser.add_argument("--cache",type=pathlib.Path,help="Optional local PandaSpigot patch cache")
     args=parser.parse_args()
     if args.component=="backend" and not args.accept_eula:
         parser.error("Backend startup needs explicit Minecraft EULA acceptance")
@@ -45,10 +46,17 @@ def main():
     root=ROOT/".runtime"; root.mkdir(exist_ok=True)
     work=pathlib.Path(tempfile.mkdtemp(prefix=f"smoke-{args.component}-",dir=root))
     plugins=work/"plugins"; plugins.mkdir()
+    if args.cache:
+        if args.component != "backend": parser.error("--cache is backend-only")
+        shutil.copytree(args.cache, work/"cache")
     for jar in (ROOT/"build/plugins").glob("*.jar"):
         if (jar.name.startswith("PracticeProxy-")) == (args.component=="proxy"):
             shutil.copy(jar,plugins)
     for e in selected: shutil.copy(ROOT/".deps"/args.component/e["filename"],plugins)
+    if args.component=="backend" and args.candidates:
+        # GrimAC declares this ViaVersion default incompatible (false positives/bypasses).
+        via=plugins/"ViaVersion"; via.mkdir(exist_ok=True)
+        (via/"config.yml").write_text("fix-1_21-placement-rotation: false\n")
     port=25575 if args.component=="proxy" else 25576
     if args.component=="proxy":
         (work/"velocity.toml").write_text(f'config-version = "2.9"\nbind = "127.0.0.1:{port}"\nonline-mode = true\nplayer-info-forwarding-mode = "none"\nforwarding-secret-file = "forwarding.secret"\n[servers]\npractice = "127.0.0.1:25576"\ntry = ["practice"]\n[forced-hosts]\n')

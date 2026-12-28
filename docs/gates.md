@@ -23,3 +23,5 @@
 - [x] Local TCP login packets protocol 47: accepted valid disposable forwarding token and rejected four unauthorized handshakes.
 - [x] Actual upstream parser checks (8); documented PandaSpigot Bukkit/Spigot config mismatch.
 - [ ] Production proxy/backend end-to-end, external MySQL, authentication, all third-party backend stack and external direct-login rejection. Official API denied access; no production changes.
+- [x] Full backend candidate startup on Java 21 (separate from guard-specific run), including ViaVersion, PacketEvents, LuckPerms, WorldEdit, GrimAC and spark; fixed ViaVersion placement rotation setting.
+- [x] GitHub Actions build + temporary MySQL probe passed (run 52301743996).
