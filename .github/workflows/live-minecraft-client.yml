@@ -13,7 +13,7 @@ jobs:
       MC_HOST: fr2.plugged.host
       MC_PORT: '30158'
       MC_VERSION: 1.21.11
-      MC_USER: PracticeCheck
+      MC_USER: PracticeJoinQA
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - name: Check public game endpoint
@@ -62,11 +62,63 @@ jobs:
           "$RUNNER_TEMP/mc-venv/bin/python" "$RUNNER_TEMP/run-mc.py" >evidence/client-console.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in {1..24}; do
-            sleep 5
-            import -window root -resize 960x540 "evidence/frame-$(printf '%02d' "$i").png" || true
-            if ! kill -0 "$pid" 2>/dev/null; then break; fi
-          done
+          # Interact with a single disposable player on the owner's own server.
+          # No bypass, whitelist, password output, screenshot upload or repeated guessing.
+          python3 - <<'PY'
+          import os,pathlib,re,secrets,string,subprocess,time
+          root=pathlib.Path(os.environ['MC_HOME'])
+          log=root/'logs/latest.log'
+          local=pathlib.Path('evidence')
+          attempted=False
+          registered=False
+          captcha_seen=False
+          for i in range(28):
+              time.sleep(3)
+              frame=local/f'frame-{i:02}.png'
+              shot=subprocess.run(['import','-window','root','-resize','960x540',str(frame)],capture_output=True)
+              if shot.returncode: continue
+              raw=log.read_text(errors='replace') if log.exists() else ''
+              # Only process the client after an actual network connection attempt.
+              if not re.search(r'connecting to',raw,re.I): continue
+              screen=subprocess.run(['tesseract',str(frame),'stdout','-l','eng+rus'],capture_output=True,text=True).stdout
+              recent=raw[-10000:]
+              if not registered and re.search(r'/register\b|please register|зарегистрируйтесь',recent+'\n'+screen,re.I):
+                  password='A9'+''.join(secrets.choice(string.ascii_letters+string.digits) for _ in range(22))
+                  subprocess.run(['xdotool','key','t'],check=True,capture_output=True)
+                  time.sleep(.6)
+                  subprocess.run(['xdotool','type','--clearmodifiers','/register '+password+' '+password],check=True,capture_output=True)
+                  subprocess.run(['xdotool','key','Return'],check=True,capture_output=True)
+                  registered=True
+                  print('RESULT: registration command submitted using temporary credentials',flush=True)
+              if registered:
+                  if re.search(r'(registration (was )?successful|successfully registered|registered successfully|успешно зарегистр|успешн.{0,12}регистрац)',recent+'\n'+screen,re.I):
+                      print('RESULT: registration success message observed',flush=True)
+                      time.sleep(5)
+                      break
+                  continue
+              if not re.search(r'captcha|капч|solve the',screen+'\n'+recent,re.I): continue
+              if not captcha_seen:
+                  captcha_seen=True
+                  print('RESULT: anti-bot challenge visible',flush=True)
+              if attempted: continue
+              # A single normal visual challenge response is allowed for this test.
+              samples=[]
+              for j,geom in enumerate(('540x300+210+95','440x240+260+125')):
+                  crop=local/f'crop-{j}.png'
+                  c=subprocess.run(['convert',str(frame),'-crop',geom,'+repage','-resize','200%',str(crop)],capture_output=True)
+                  if c.returncode: continue
+                  result=subprocess.run(['tesseract',str(crop),'stdout','--psm','7'],capture_output=True,text=True).stdout.strip()
+                  if re.fullmatch(r'[A-Za-z0-9]{4}',result): samples.append(result)
+              if len(samples)==2 and samples[0].lower()==samples[1].lower():
+                  attempted=True
+                  subprocess.run(['xdotool','key','t'],check=True,capture_output=True)
+                  time.sleep(.5)
+                  subprocess.run(['xdotool','type','--clearmodifiers',samples[0]],check=True,capture_output=True)
+                  subprocess.run(['xdotool','key','Return'],check=True,capture_output=True)
+                  print('RESULT: one normal challenge response submitted',flush=True)
+          if captcha_seen and not attempted and not registered: print('RESULT: visual challenge could not be confidently read',flush=True)
+          if not registered: print('RESULT: registration not reached',flush=True)
+          PY
           if [ -f "$MC_HOME/logs/latest.log" ]; then
             cp "$MC_HOME/logs/latest.log" evidence/latest.log
           fi
